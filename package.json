@@ -1,0 +1,18 @@
+{
+  "name": "cms-content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "cms-admin の記事を各サイトで取得・表示するための共通パッケージ",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./rich-text": "./src/rich-text.ts",
+    "./types": "./src/types.ts",
+    "./content.css": "./src/content.css"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test --experimental-strip-types test/*.test.ts"
+  }
+}

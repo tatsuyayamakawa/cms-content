@@ -1,0 +1,74 @@
+/*
+ * CMS 本文(rich-text.ts の出力)の共通スタイル。ルートの要素に class="cms-content" を付けて使う。
+ * 色や角丸は CSS 変数で受ける。各サイトは必要なものだけ上書きする(未設定ならここの既定値)。
+ *   --cms-border  --cms-muted  --cms-radius  --cms-code-bg  --cms-code-font
+ */
+.cms-content {
+  --_border: var(--cms-border, #e5e7eb);
+  --_muted: var(--cms-muted, #f3f4f6);
+  --_radius: var(--cms-radius, 0.5rem);
+}
+
+/* 表(幅が狭い画面では横スクロール) */
+.cms-content .table-wrap {
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.cms-content table {
+  border-collapse: collapse;
+  min-width: 480px;
+}
+
+.cms-content th,
+.cms-content td {
+  border: 1px solid var(--_border);
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+.cms-content th {
+  font-weight: 700;
+  background: var(--_muted);
+}
+
+/* コードブロック */
+.cms-content pre {
+  margin: 1rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  line-height: 1.7;
+  white-space: pre;
+  border-radius: var(--_radius);
+  background: var(--cms-code-bg, var(--_muted));
+  font-family: var(--cms-code-font, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+
+.cms-content pre code {
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  white-space: pre;
+}
+
+/* YouTube 埋め込み(16:9) */
+.cms-content .video-embed {
+  position: relative;
+  margin: 1.5rem 0;
+  aspect-ratio: 16 / 9;
+}
+
+.cms-content .video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: var(--_radius);
+}
+
+.cms-content img {
+  max-width: 100%;
+  height: auto;
+}
